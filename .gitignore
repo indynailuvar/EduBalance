@@ -1,0 +1,49 @@
+﻿# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Notebook
+.ipynb_checkpoints/
+
+# Raw and generated data
+data/raw/*
+!data/raw/.gitkeep
+
+# Ingested landing data
+data/landing/*
+!data/landing/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+data/quarantine/*
+!data/quarantine/.gitkeep
+
+# Database files
+*.duckdb
+*.db
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated reports and runtime monitoring output
+reports/*
+!reports/.gitkeep
