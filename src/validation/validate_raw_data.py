@@ -1,10 +1,8 @@
-
-from pathlib import Path
 import re
 from collections import Counter
+from pathlib import Path
 
 import pandas as pd
-
 
 # ==========================================================
 # 1. PROJECT CONFIGURATION
@@ -208,15 +206,12 @@ def main():
 
     for i, value in enumerate(df["periode"]):
 
-        if not is_blank(value):
-
-            if str(value).strip() not in MONTHS:
-
-                add_issue(
-                    errors,
-                    i,
-                    f"Periode tidak valid: {value}"
-                )
+        if not is_blank(value) and str(value).strip() not in MONTHS:
+            add_issue(
+                errors,
+                i,
+                f"Periode tidak valid: {value}"
+            )
 
     for i, value in enumerate(df["tahun"]):
 
@@ -606,9 +601,7 @@ def main():
     ])
 
     if coverage:
-
-        for item in coverage:
-            report.append(item)
+        report.extend(coverage)
 
     else:
         report.append("Seluruh periode memiliki data.")

@@ -1,11 +1,8 @@
-
 import pendulum
-
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
-from src.utils.airflow_monitoring import (
-    record_task_failure,
-)
+from airflow.sdk import DAG
+
+from src.utils.airflow_monitoring import record_task_failure
 
 PROJECT_DIR = "/opt/airflow"
 
@@ -47,7 +44,7 @@ with DAG(
 
     Expected result:
     - Quality gate task: FAILED
-    - Downstream task: SKIPPED
+    - Downstream task: UPSTREAM_FAILED
     - DAG Run: FAILED
 
     This test does not modify the production dataset.
@@ -72,11 +69,11 @@ with DAG(
         do_xcom_push=False,
         retries=0,
 
-         on_failure_callback=record_task_failure,
+        on_failure_callback=record_task_failure,
     )
 
     downstream_test = BashOperator(
-        task_id="downstream_should_be_skipped",
+        task_id="downstream_should_not_execute",
 
         bash_command=(
             "echo 'This task should not execute.'"

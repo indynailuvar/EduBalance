@@ -1,15 +1,13 @@
-
 from datetime import timedelta
 
 import pendulum
-
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
+
 from src.utils.airflow_monitoring import (
     record_task_failure,
     record_task_retry,
 )
-
 
 # =====================================================
 # PROJECT CONFIGURATION
@@ -119,7 +117,7 @@ with DAG(
     )
 
     # =================================================
-    # TASK 3: DATA CLEANING
+    # TASK 4: DATA CLEANING
     # =================================================
 
     cleaning = BashOperator(

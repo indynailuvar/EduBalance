@@ -1,8 +1,7 @@
-
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-import pandas as pd
 
+import pandas as pd
 
 # =====================================================
 # 1. PROJECT CONFIGURATION
@@ -170,7 +169,7 @@ def main():
             try:
 
                 expected = int(
-                    Decimal(source_value) * Decimal("1000")
+                    Decimal(source_value) * Decimal(1000)
                 )
 
                 actual = clean.at[

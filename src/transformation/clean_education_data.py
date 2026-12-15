@@ -1,10 +1,8 @@
-
-from pathlib import Path
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import re
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from pathlib import Path
 
 import pandas as pd
-
 
 # =====================================================
 # 1. PROJECT CONFIGURATION
@@ -83,18 +81,18 @@ def parse_count(value, column, year, period):
     ):
         try:
             converted = (
-                Decimal(text) * Decimal("1000")
+                Decimal(text) * Decimal(1000)
             )
 
             if converted == converted.to_integral_value():
 
                 result = int(converted)
 
-                return (
-                    result,
+                message = (
                     f"Normalisasi {column}: "
                     f"{text} menjadi {result}"
                 )
+                return result, message
 
         except InvalidOperation:
             pass
@@ -455,8 +453,10 @@ def main():
     report.extend([
         "",
         "2. STANDARISASI NAMA KECAMATAN",
-        f"Nama Asemrowo yang distandarkan: "
-        f"{normalized_name_count}",
+        (
+            f"Nama Asemrowo yang distandarkan: "
+            f"{normalized_name_count}"
+        ),
         "",
         "3. HASIL PERHITUNGAN RASIO",
     ])

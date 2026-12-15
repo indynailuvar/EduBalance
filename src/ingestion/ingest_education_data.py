@@ -1,12 +1,10 @@
-
-from pathlib import Path
-from datetime import datetime, timezone
 import hashlib
 import json
 import shutil
+from datetime import UTC, datetime
+from pathlib import Path
 
 import pandas as pd
-
 
 # ============================================================
 # EDUBALANCE - DATA INGESTION
@@ -256,7 +254,7 @@ def main():
         "sha256": staged_hash,
         "ingestion_action": action,
         "ingestion_timestamp_utc": (
-            datetime.now(timezone.utc).isoformat()
+            datetime.now(UTC).isoformat()
         ),
         "status": "SUCCESS",
     }

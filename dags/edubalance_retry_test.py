@@ -1,10 +1,9 @@
-
 from datetime import timedelta
 
 import pendulum
-
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
+
 from src.utils.airflow_monitoring import (
     record_task_failure,
     record_task_retry,

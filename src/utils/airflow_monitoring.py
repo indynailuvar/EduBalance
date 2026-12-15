@@ -1,11 +1,8 @@
-
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any
-
 import json
 import logging
-
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 # =====================================================
 # PROJECT CONFIGURATION
@@ -50,7 +47,7 @@ def _record_task_event(
         "event_type": event_type,
 
         "timestamp_utc": (
-            datetime.now(timezone.utc).isoformat()
+            datetime.now(UTC).isoformat()
         ),
 
         "dag_id": (
